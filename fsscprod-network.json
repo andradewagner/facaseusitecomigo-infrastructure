@@ -1,58 +1,60 @@
 {
-  "default_enable_cis_checks": true,
-  "default_freeform_tags": {
-    "Project": "facaseusitecomigo",
-    "Environment": "Production",
-    "ManagedBy": "Terraform"
-  },
-  "network_configuration_categories": {
-    "production": {
-      "vcns": {
-        "FSSC-VCN": {
-          "display_name": "fsscprod-vcn",
-          "cidr_blocks": ["10.10.0.0/16"],
-          "dns_label": "fsscprod",
-          "default_security_list": {
-            "ingress_rules": [],
-            "egress_rules": []
-          },
-          "subnets": {
-            "WEB-SUBNET": {
-              "display_name": "fsscprod-web-subnet",
-              "cidr_block": "10.10.10.0/24",
-              "dns_label": "web",
-              "prohibit_public_ip_on_vnic": false,
-              "route_table_key": "PUBLIC-RT"
+  "network_configuration": {
+    "default_enable_cis_checks": true,
+    "default_freeform_tags": {
+      "Project": "facaseusitecomigo",
+      "Environment": "Production",
+      "ManagedBy": "Terraform"
+    },
+    "network_configuration_categories": {
+      "production": {
+        "vcns": {
+          "FSSC-VCN": {
+            "display_name": "fsscprod-vcn",
+            "cidr_blocks": ["10.10.0.0/16"],
+            "dns_label": "fsscprod",
+            "default_security_list": {
+              "ingress_rules": [],
+              "egress_rules": []
             },
-            "APP-SUBNET": {
-              "display_name": "fsscprod-app-subnet",
-              "cidr_block": "10.10.20.0/24",
-              "dns_label": "app",
-              "prohibit_public_ip_on_vnic": true
-            },
-            "DB-SUBNET": {
-              "display_name": "fsscprod-db-subnet",
-              "cidr_block": "10.10.30.0/24",
-              "dns_label": "db",
-              "prohibit_public_ip_on_vnic": true
-            }
-          },
-          "vcn_specific_gateways": {
-            "internet_gateways": {
-              "IGW": {
-                "display_name": "fsscprod-igw",
-                "enabled": true
+            "subnets": {
+              "WEB-SUBNET": {
+                "display_name": "fsscprod-web-subnet",
+                "cidr_block": "10.10.10.0/24",
+                "dns_label": "web",
+                "prohibit_public_ip_on_vnic": false,
+                "route_table_key": "PUBLIC-RT"
+              },
+              "APP-SUBNET": {
+                "display_name": "fsscprod-app-subnet",
+                "cidr_block": "10.10.20.0/24",
+                "dns_label": "app",
+                "prohibit_public_ip_on_vnic": true
+              },
+              "DB-SUBNET": {
+                "display_name": "fsscprod-db-subnet",
+                "cidr_block": "10.10.30.0/24",
+                "dns_label": "db",
+                "prohibit_public_ip_on_vnic": true
               }
-            }
-          },
-          "route_tables": {
-            "PUBLIC-RT": {
-              "display_name": "fsscprod-public-rt",
-              "route_rules": {
-                "INTERNET-ROUTE": {
-                  "destination": "0.0.0.0/0",
-                  "destination_type": "CIDR_BLOCK",
-                  "network_entity_id": "IGW"
+            },
+            "vcn_specific_gateways": {
+              "internet_gateways": {
+                "IGW": {
+                  "display_name": "fsscprod-igw",
+                  "enabled": true
+                }
+              }
+            },
+            "route_tables": {
+              "PUBLIC-RT": {
+                "display_name": "fsscprod-public-rt",
+                "route_rules": {
+                  "INTERNET-ROUTE": {
+                    "destination": "0.0.0.0/0",
+                    "destination_type": "CIDR_BLOCK",
+                    "network_entity_id": "IGW"
+                  }
                 }
               }
             }
